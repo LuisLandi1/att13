@@ -1,0 +1,71 @@
+//git config --global --add safe.directory '*'
+//ex1
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MainApp());
+}
+
+class MainApp extends StatelessWidget {
+  const MainApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    var linguagens = ['HTML', 'CSS', 'JavaScript', 'Dart', 'Python'];
+    return MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: Column(
+            children: [
+              Text(linguagens[0]),
+              Text(linguagens[1]),
+              Text(linguagens[2]),
+              Text(linguagens[3]),
+              Text(linguagens[4]),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+//ex2
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MainApp());
+}
+
+class MainApp extends StatelessWidget {
+  MainApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    var linguagens = ['HTML', 'CSS', 'JavaScript', 'python'];
+    Widget filhos() {
+      if (linguagens.length > 3) {
+        return Column(children: [
+          Text(linguagens[0]),
+          Text(linguagens[1]),
+          Text(linguagens[2]),
+          Text(linguagens[3]),
+        ]);
+      } else {
+        return Row(children: [
+          Text(linguagens[0]),
+          Text(linguagens[1]),
+          Text(linguagens[2]),
+        ]);
+      }
+    }
+
+    return MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: filhos(),
+        ),
+      ),
+    );
+  }
+}
